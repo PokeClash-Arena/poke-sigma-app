@@ -1,0 +1,263 @@
+/* ==================================
+   CINEMATIC POKEMON BATTLE ARENA
+================================== */
+
+.battlefield {
+    height: 560px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border: 3px solid #8cc5df;
+    border-radius: 22px;
+
+    background: #91cce9;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.45),
+        inset 0 0 40px rgba(255,255,255,.2);
+}
+
+/* SKY */
+
+.sky {
+    position: absolute;
+    inset: 0 0 35%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #2186ce 0%,
+            #63b9e9 45%,
+            #c2e8f4 100%
+        );
+
+    z-index: -5;
+}
+
+/* SUN */
+
+.sun {
+    position: absolute;
+    top: 35px;
+    right: 15%;
+
+    width: 95px;
+    height: 95px;
+
+    border-radius: 50%;
+
+    background: #fff4b2;
+
+    box-shadow:
+        0 0 35px 15px #fff4b255,
+        0 0 100px 50px #fff3a622;
+
+    z-index: -4;
+}
+
+/* CLOUDS */
+
+.cloud {
+    position: absolute;
+    height: 35px;
+    width: 130px;
+
+    background: #ffffffcc;
+    border-radius: 50px;
+
+    filter: blur(3px);
+
+    z-index: -3;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 65px;
+    height: 60px;
+    top: -25px;
+    left: 25px;
+}
+
+.cloud::after {
+    width: 55px;
+    height: 50px;
+    top: -18px;
+    right: 15px;
+}
+
+.cloud-one {
+    top: 90px;
+    left: 12%;
+    animation: cloudMove 35s linear infinite;
+}
+
+.cloud-two {
+    top: 155px;
+    right: 30%;
+    transform: scale(.7);
+    opacity: .8;
+}
+
+.cloud-three {
+    top: 55px;
+    left: 55%;
+    transform: scale(.6);
+    opacity: .7;
+}
+
+/* MOUNTAINS */
+
+.mountain {
+    position: absolute;
+    bottom: 30%;
+
+    width: 0;
+    height: 0;
+
+    border-left: 190px solid transparent;
+    border-right: 190px solid transparent;
+    border-bottom: 210px solid #527f83;
+
+    z-index: -2;
+}
+
+.mountain::after {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: -48px;
+
+    border-left: 48px solid transparent;
+    border-right: 48px solid transparent;
+    border-bottom: 65px solid #e3f4f5;
+}
+
+.mountain-one {
+    left: 5%;
+    transform: scale(.9);
+}
+
+.mountain-two {
+    right: 8%;
+    transform: scale(1.1);
+    border-bottom-color: #416d7b;
+}
+
+.mountain-three {
+    left: 38%;
+    transform: scale(.7);
+    opacity: .8;
+}
+
+/* STADIUM */
+
+.stadium {
+    position: absolute;
+
+    width: 115%;
+    height: 185px;
+
+    left: -7.5%;
+    bottom: 27%;
+
+    border-radius: 50% 50% 0 0;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #263d5b,
+            #263d5b 12px,
+            #385979 12px,
+            #385979 24px
+        );
+
+    border-top: 12px solid #d5e8f1;
+
+    box-shadow:
+        0 -10px 25px #ffffff33,
+        inset 0 20px 20px #152a44;
+
+    z-index: -1;
+}
+
+/* STADIUM ROOF */
+
+.stadium-roof {
+    position: absolute;
+    width: 100%;
+    height: 45px;
+
+    top: -22px;
+
+    border-radius: 50%;
+    border-top: 12px solid #f3f6f7;
+    background: linear-gradient(90deg, #243d5a, #65849b, #243d5a);
+}
+
+/* CROWD */
+
+.stadium-crowd {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    top: 25px;
+
+    background:
+        radial-gradient(circle, #ffd56b 1.5px, transparent 2px),
+        radial-gradient(circle, #8be0fa 1.5px, transparent 2px),
+        radial-gradient(circle, #f48e9a 1.5px, transparent 2px);
+
+    background-size: 13px 13px, 19px 19px, 23px 23px;
+
+    opacity: .9;
+}
+
+/* STADIUM LIGHTS */
+
+.stadium-lights {
+    position: absolute;
+    top: 0;
+    left: 5%;
+
+    width: 90%;
+    height: 30px;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #fff7c6 0%,
+            #fff7c633 30%,
+            transparent 70%
+        );
+}
+
+/* BACKGROUND ARENA */
+
+.arena-back {
+    position: absolute;
+
+    bottom: 19%;
+    left: -10%;
+
+    width: 120%;
+    height: 24%;
+
+    background: linear-gradient(
+        180deg,
+        #b1d58b,
+        #609b59
+    );
+
+    border-radius: 50% 50% 0 0;
+
+    z
