@@ -1,4 +1,4 @@
-starter-grid {
+.starter-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
