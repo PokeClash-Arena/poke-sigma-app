@@ -1,86 +1,35 @@
-<div class="battlefield">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Battle Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-    <!-- Sky -->
-    <div class="sky"></div>
+    <header class="navbar">
+        <h1>⚡ POKÉMON ARENA</h1>
+        <span>CHOOSE YOUR WORLD</span>
+    </header>
 
-    <!-- Sun and clouds -->
-    <div class="sun"></div>
-    <div class="cloud cloud-one"></div>
-    <div class="cloud cloud-two"></div>
-    <div class="cloud cloud-three"></div>
+    <main class="container">
+        <h2>Select Your Region</h2>
+        <p class="subtitle">
+            Every great Pokémon journey begins with a region.
+            Where will your adventure start?
+        </p>
 
-    <!-- Mountains -->
-    <div class="mountain mountain-one"></div>
-    <div class="mountain mountain-two"></div>
-    <div class="mountain mountain-three"></div>
+        <div class="region-grid" id="regionGrid"></div>
 
-    <!-- Stadium -->
-    <div class="stadium">
-        <div class="stadium-roof"></div>
-        <div class="stadium-crowd"></div>
-        <div class="stadium-lights"></div>
-    </div>
-
-    <!-- Battle arena -->
-    <div class="arena-back"></div>
-    <div class="arena-ground">
-        <div class="arena-circle"></div>
-        <div class="arena-line"></div>
-        <div class="arena-platform player-platform"></div>
-        <div class="arena-platform bot-platform"></div>
-    </div>
-
-    <div class="stadium-label">
-        <span>⚔</span> POKÉMON CHAMPIONSHIP
-    </div>
-
-    <!-- Bot Pokémon -->
-    <div class="battle-side bot-side">
-
-        <div class="pokemon-info">
-            <div class="name-row">
-                <h3 id="botName">Bot Pokémon</h3>
-                <span id="botLevel">Lv. 50</span>
-            </div>
-
-            <div class="hp-track">
-                <div id="botHP" class="hp-fill"></div>
-            </div>
-
-            <p id="botHPText">100 / 100 HP</p>
+        <div class="selection-area">
+            <p id="selectedRegion">No region selected</p>
+            <button id="continueBtn" disabled>
+                CONTINUE →
+            </button>
         </div>
+    </main>
 
-        <img id="botImage"
-             class="pokemon-image bot-image"
-             src=""
-             alt="Opponent Pokémon">
-
-    </div>
-
-    <!-- Player Pokémon -->
-    <div class="battle-side player-side">
-
-        <img id="playerImage"
-             class="pokemon-image player-image"
-             src=""
-             alt="Your Pokémon">
-
-        <div class="pokemon-info player-info">
-            <div class="name-row">
-                <h3 id="playerName">Your Pokémon</h3>
-                <span id="playerLevel">Lv. 50</span>
-            </div>
-
-            <div class="hp-track">
-                <div id="playerHP" class="hp-fill"></div>
-            </div>
-
-            <p id="playerHPText">100 / 100 HP</p>
-        </div>
-
-    </div>
-
-    <!-- Battle animation -->
-    <div class="battle-effect" id="battleEffect"></div>
-
-</div>
+    <script src="script.js"></script>
+</body>
+</html>
