@@ -1,97 +1,121 @@
-/* STARTER PAGE */
+document.addEventListener("DOMContentLoaded", function () {
 
-.starter-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    width: 100%;
-    max-width: 950px;
-    margin: 40px auto;
-}
+    // Starter Pokemon for all 8 regions
+    const starterPokemon = {
+        Kanto: [
+            { name: "Bulbasaur", id: 1, type: "Grass / Poison" },
+            { name: "Charmander", id: 4, type: "Fire" },
+            { name: "Squirtle", id: 7, type: "Water" }
+        ],
 
-.starter-card {
-    display: flex !important;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 280px;
-    padding: 20px;
-    background: linear-gradient(145deg, #18365e, #0c1b34) !important;
-    border: 2px solid #42618d;
-    border-radius: 18px;
-    cursor: pointer;
-    transition: 0.3s;
-    color: white !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
+        Johto: [
+            { name: "Chikorita", id: 152, type: "Grass" },
+            { name: "Cyndaquil", id: 155, type: "Fire" },
+            { name: "Totodile", id: 158, type: "Water" }
+        ],
 
-.starter-card:hover {
-    transform: translateY(-8px);
-    border-color: #ffca45;
-    box-shadow: 0 10px 25px rgba(255, 190, 50, 0.2);
-}
+        Hoenn: [
+            { name: "Treecko", id: 252, type: "Grass" },
+            { name: "Torchic", id: 255, type: "Fire" },
+            { name: "Mudkip", id: 258, type: "Water" }
+        ],
 
-.starter-card.selected {
-    border: 3px solid #ffca45;
-    background: linear-gradient(145deg, #294d79, #142849) !important;
-}
+        Sinnoh: [
+            { name: "Turtwig", id: 387, type: "Grass" },
+            { name: "Chimchar", id: 390, type: "Fire" },
+            { name: "Piplup", id: 393, type: "Water" }
+        ],
 
-.starter-card img {
-    display: block !important;
-    width: 180px;
-    height: 180px;
-    object-fit: contain;
-    margin-bottom: 12px;
-}
+        Unova: [
+            { name: "Snivy", id: 495, type: "Grass" },
+            { name: "Tepig", id: 498, type: "Fire" },
+            { name: "Oshawott", id: 501, type: "Water" }
+        ],
 
-.starter-card h3 {
-    display: block !important;
-    color: #ffcf55 !important;
-    font-size: 23px;
-    margin: 10px 0;
-    visibility: visible !important;
-}
+        Kalos: [
+            { name: "Chespin", id: 650, type: "Grass" },
+            { name: "Fennekin", id: 653, type: "Fire" },
+            { name: "Froakie", id: 656, type: "Water" }
+        ],
 
-.starter-card p {
-    display: block !important;
-    color: #ffffff !important;
-    font-size: 15px;
-    margin: 5px 0;
-    visibility: visible !important;
-}
+        Alola: [
+            { name: "Rowlet", id: 722, type: "Grass / Flying" },
+            { name: "Litten", id: 725, type: "Fire" },
+            { name: "Popplio", id: 728, type: "Water" }
+        ],
 
-.starter-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 18px;
-    margin-top: 20px;
-}
+        Galar: [
+            { name: "Grookey", id: 810, type: "Grass" },
+            { name: "Scorbunny", id: 813, type: "Fire" },
+            { name: "Sobble", id: 816, type: "Water" }
+        ]
+    };
 
-.back-btn {
-    padding: 15px 35px;
-    border: 2px solid #ffbf36;
-    border-radius: 30px;
-    background: transparent;
-    color: #ffcf55;
-    font-weight: bold;
-    cursor: pointer;
-}
+    // Get HTML elements
+    const region = localStorage.getItem("selectedRegion");
 
-.back-btn:hover {
-    background: #18365e;
-}
+    const starterGrid = document.getElementById("starterGrid");
+    const regionHeading = document.getElementById("regionHeading");
+    const regionSubtitle = document.getElementById("regionSubtitle");
+    const selectedStarterText = document.getElementById("selectedStarterText");
+    const continueBtn = document.getElementById("continueBtn");
+    const backBtn = document.getElementById("backBtn");
 
-.starter-card.selected::after {
-    content: "✓ SELECTED";
-    color: #ffcf55;
-    font-weight: bold;
-    margin-top: 12px;
-}
+    let selectedStarter = null;
 
-@media (max-width: 700px) {
-    .starter-grid {
-        grid-template-columns: 1fr;
-        max-width: 350px;
+    // Back button
+    backBtn.addEventListener("click", function () {
+        window.location.href = "index.html";
+    });
+
+    // Check selected region
+    if (!region || !starterPokemon[region]) {
+        regionHeading.textContent = "No Region Selected";
+        regionSubtitle.textContent = "Please go back and select a region first.";
+        starterGrid.textContent = "No starter Pokemon available.";
+        return;
     }
-}
+
+    // Display region heading
+    regionHeading.textContent = region + " Region";
+
+    regionSubtitle.textContent =
+        "Choose your starter Pokemon from " + region + "!";
+
+    // Display starter Pokemon cards
+    starterPokemon[region].forEach(function (pokemon) {
+
+        const card = document.createElement("div");
+        card.className = "starter-card";
+
+        // Pokemon image
+        const image = document.createElement("img");
+
+        image.src =
+            "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" +
+            pokemon.id + ".png";
+
+        image.alt = pokemon.name;
+
+        // Hide image if it cannot load
+        image.onerror = function () {
+            this.style.display = "none";
+        };
+
+        // Pokemon name
+        const name = document.createElement("h3");
+        name.textContent = pokemon.name;
+
+        // Pokemon type
+        const type = document.createElement("p");
+        type.textContent = "Type: " + pokemon.type;
+
+        // Add elements to card
+        card.appendChild(image);
+        card.appendChild(name);
+        card.appendChild(type);
+
+        // Select Pokemon
+        card.addEventListener("click", function () {
+
+            document.querySelectorAll(".starter-card").forEach(function (ite
