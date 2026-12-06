@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Choose Your Starter - Pokémon Arena</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="starters.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1>⚡ POKÉMON ARENA</h1>
+        <span>CHOOSE YOUR STARTER</span>
+    </header>
+
+    <main class="container">
+
+        <h2 id="regionHeading">Choose Your Starter</h2>
+
+        <p class="subtitle" id="regionSubtitle">
+            Every journey begins with your first Pokémon!
+        </p>
+
+        <div class="starter-grid" id="starterGrid"></div>
+
+        <div class="selection-area">
+            <p id="selectedStarterText">
+                Select your starter Pokémon
+            </p>
+
+            <div class="starter-buttons">
+                <button id="backBtn" class="back-btn">
+                    ← BACK
+                </button>
+
+                <button id="continueBtn" disabled>
+                    CONTINUE →
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="starters.js"></script>
+
+</body>
+</html>
