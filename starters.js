@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
         window.location.href = "./index.html";
     });
 
-    // Check region
+    // Check selected region
     if (!region || !starterPokemon[region]) {
         starterGrid.textContent = "Please select a region first.";
         return;
@@ -78,12 +78,13 @@ document.addEventListener("DOMContentLoaded", function () {
     regionSubtitle.textContent =
         "Choose your starter Pokémon from " + region + "!";
 
-    // Display starters
+    // Display starter Pokemon
     starterPokemon[region].forEach(function (pokemon) {
 
         const card = document.createElement("div");
         card.className = "starter-card";
 
+        // Pokemon image
         const image = document.createElement("img");
 
         image.src =
@@ -96,17 +97,22 @@ document.addEventListener("DOMContentLoaded", function () {
             this.style.display = "none";
         };
 
+        // Pokemon name
         const name = document.createElement("h3");
         name.textContent = pokemon.name;
 
+        // Pokemon type
         const type = document.createElement("p");
         type.textContent = "Type: " + pokemon.type;
 
+        // Add elements to card
         card.appendChild(image);
         card.appendChild(name);
         card.appendChild(type);
 
+        // Select Pokemon
         card.addEventListener("click", function () {
+
             document.querySelectorAll(".starter-card").forEach(function (item) {
                 item.classList.remove("selected");
             });
@@ -116,13 +122,4 @@ document.addEventListener("DOMContentLoaded", function () {
             selectedStarter = pokemon;
 
             selectedStarterText.textContent =
-                "Your Starter: " + pokemon.name;
-
-            continueBtn.disabled = false;
-        });
-
-        starterGrid.appendChild(card);
-    });
-
-    // Continue button
-    continueBtn.a
+                "Your Starter: " + pokemon.na
